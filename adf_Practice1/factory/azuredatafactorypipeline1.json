@@ -1,0 +1,16 @@
+{
+	"name": "azuredatafactorypipeline1",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "ea08998d-13ef-4097-a2f8-bc28033ca3ef",
+		"tenantId": "d7d6b10e-44f4-4c2b-bba6-686852b75a11"
+	}
+}

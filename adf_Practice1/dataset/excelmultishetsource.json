@@ -1,0 +1,61 @@
+{
+	"name": "excelmultishetsource",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "multisheet_linked",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"ds_folder_path": {
+				"type": "string"
+			},
+			"ds_file_name": {
+				"type": "string"
+			},
+			"ds_sheet_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Excel",
+		"typeProperties": {
+			"sheetName": {
+				"value": "@dataset().ds_sheet_name",
+				"type": "Expression"
+			},
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@dataset().ds_file_name",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().ds_folder_path",
+					"type": "Expression"
+				},
+				"fileSystem": "multisheet"
+			}
+		},
+		"schema": [
+			{
+				"type": "String"
+			},
+			{
+				"type": "String"
+			},
+			{
+				"type": "String"
+			},
+			{
+				"type": "String"
+			},
+			{
+				"type": "String"
+			},
+			{
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

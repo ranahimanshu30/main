@@ -1,0 +1,39 @@
+{
+	"name": "DelimitedText6",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "multisheet_linked",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"ds_op_folder": {
+				"type": "string"
+			},
+			"ds_op_file": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@dataset().ds_op_file",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().ds_op_folder",
+					"type": "Expression"
+				},
+				"fileSystem": "multisheet"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
