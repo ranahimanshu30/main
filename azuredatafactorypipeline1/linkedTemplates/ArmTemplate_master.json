@@ -1,0 +1,229 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "azuredatafactorypipeline1"
+		},
+		"AzureSqlDatabase1_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'AzureSqlDatabase1'"
+		},
+		"P9_json_flattern_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'P9_json_flattern'"
+		},
+		"dataFlow_Sinkemployee_sql_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'dataFlow_Sinkemployee_sql'"
+		},
+		"dataflow_sourceemp_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'dataflow_sourceemp'"
+		},
+		"multisheet_linked_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'multisheet_linked'"
+		},
+		"pipeline1linkedserver_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'pipeline1linkedserver'"
+		},
+		"scdlinkedserver_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'scdlinkedserver'"
+		},
+		"AzureDataLakeStorage1keyvault_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adfpracticestorage.dfs.core.windows.net"
+		},
+		"AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://p10keyvault.vault.azure.net/"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "adfpracticepipeline1.database.windows.net"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pipeline1empdb"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "him"
+		},
+		"P9_json_flattern_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adfpracticestorage.dfs.core.windows.net/"
+		},
+		"RestService1userjsonsource_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://api.github.com/"
+		},
+		"dataFlow_Sinkemployee_sql_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "adfpracticepipeline1.database.windows.net"
+		},
+		"dataFlow_Sinkemployee_sql_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "pipeline1empdb"
+		},
+		"dataFlow_Sinkemployee_sql_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "him"
+		},
+		"dataflow_sourceemp_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adfpracticestorage.dfs.core.windows.net/"
+		},
+		"multisheet_linked_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adfpracticestorage.dfs.core.windows.net/"
+		},
+		"pipeline1linkedserver_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adfpracticestorage.dfs.core.windows.net/"
+		},
+		"scdlinkedserver_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adfpracticestorage.dfs.core.windows.net/"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "azuredatafactorypipeline1_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"AzureSqlDatabase1_password": {
+						"value": "[parameters('AzureSqlDatabase1_password')]"
+					},
+					"P9_json_flattern_accountKey": {
+						"value": "[parameters('P9_json_flattern_accountKey')]"
+					},
+					"dataFlow_Sinkemployee_sql_password": {
+						"value": "[parameters('dataFlow_Sinkemployee_sql_password')]"
+					},
+					"dataflow_sourceemp_accountKey": {
+						"value": "[parameters('dataflow_sourceemp_accountKey')]"
+					},
+					"multisheet_linked_accountKey": {
+						"value": "[parameters('multisheet_linked_accountKey')]"
+					},
+					"pipeline1linkedserver_accountKey": {
+						"value": "[parameters('pipeline1linkedserver_accountKey')]"
+					},
+					"scdlinkedserver_accountKey": {
+						"value": "[parameters('scdlinkedserver_accountKey')]"
+					},
+					"AzureKeyVault1_properties_typeProperties_baseUrl": {
+						"value": "[parameters('AzureKeyVault1_properties_typeProperties_baseUrl')]"
+					},
+					"AzureSqlDatabase1_properties_typeProperties_server": {
+						"value": "[parameters('AzureSqlDatabase1_properties_typeProperties_server')]"
+					},
+					"AzureSqlDatabase1_properties_typeProperties_database": {
+						"value": "[parameters('AzureSqlDatabase1_properties_typeProperties_database')]"
+					},
+					"AzureSqlDatabase1_properties_typeProperties_userName": {
+						"value": "[parameters('AzureSqlDatabase1_properties_typeProperties_userName')]"
+					},
+					"P9_json_flattern_properties_typeProperties_url": {
+						"value": "[parameters('P9_json_flattern_properties_typeProperties_url')]"
+					},
+					"RestService1userjsonsource_properties_typeProperties_url": {
+						"value": "[parameters('RestService1userjsonsource_properties_typeProperties_url')]"
+					},
+					"dataFlow_Sinkemployee_sql_properties_typeProperties_server": {
+						"value": "[parameters('dataFlow_Sinkemployee_sql_properties_typeProperties_server')]"
+					},
+					"dataFlow_Sinkemployee_sql_properties_typeProperties_database": {
+						"value": "[parameters('dataFlow_Sinkemployee_sql_properties_typeProperties_database')]"
+					},
+					"dataFlow_Sinkemployee_sql_properties_typeProperties_userName": {
+						"value": "[parameters('dataFlow_Sinkemployee_sql_properties_typeProperties_userName')]"
+					},
+					"dataflow_sourceemp_properties_typeProperties_url": {
+						"value": "[parameters('dataflow_sourceemp_properties_typeProperties_url')]"
+					},
+					"multisheet_linked_properties_typeProperties_url": {
+						"value": "[parameters('multisheet_linked_properties_typeProperties_url')]"
+					},
+					"pipeline1linkedserver_properties_typeProperties_url": {
+						"value": "[parameters('pipeline1linkedserver_properties_typeProperties_url')]"
+					},
+					"scdlinkedserver_properties_typeProperties_url": {
+						"value": "[parameters('scdlinkedserver_properties_typeProperties_url')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "azuredatafactorypipeline1_ArmTemplate_1",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"AzureDataLakeStorage1keyvault_properties_typeProperties_url": {
+						"value": "[parameters('AzureDataLakeStorage1keyvault_properties_typeProperties_url')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'azuredatafactorypipeline1_ArmTemplate_0')]"
+			]
+		},
+		{
+			"name": "azuredatafactorypipeline1_ArmTemplate_2",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_2.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'azuredatafactorypipeline1_ArmTemplate_1')]"
+			]
+		}
+	]
+}

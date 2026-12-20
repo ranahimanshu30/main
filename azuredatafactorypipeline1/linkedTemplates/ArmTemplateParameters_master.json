@@ -1,0 +1,78 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "azuredatafactorypipeline1"
+		},
+		"AzureSqlDatabase1_password": {
+			"value": ""
+		},
+		"P9_json_flattern_accountKey": {
+			"value": ""
+		},
+		"dataFlow_Sinkemployee_sql_password": {
+			"value": ""
+		},
+		"dataflow_sourceemp_accountKey": {
+			"value": ""
+		},
+		"multisheet_linked_accountKey": {
+			"value": ""
+		},
+		"pipeline1linkedserver_accountKey": {
+			"value": ""
+		},
+		"scdlinkedserver_accountKey": {
+			"value": ""
+		},
+		"AzureDataLakeStorage1keyvault_properties_typeProperties_url": {
+			"value": "https://adfpracticestorage.dfs.core.windows.net"
+		},
+		"AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"value": "https://p10keyvault.vault.azure.net/"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_server": {
+			"value": "adfpracticepipeline1.database.windows.net"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_database": {
+			"value": "pipeline1empdb"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_userName": {
+			"value": "him"
+		},
+		"P9_json_flattern_properties_typeProperties_url": {
+			"value": "https://adfpracticestorage.dfs.core.windows.net/"
+		},
+		"RestService1userjsonsource_properties_typeProperties_url": {
+			"value": "https://api.github.com/"
+		},
+		"dataFlow_Sinkemployee_sql_properties_typeProperties_server": {
+			"value": "adfpracticepipeline1.database.windows.net"
+		},
+		"dataFlow_Sinkemployee_sql_properties_typeProperties_database": {
+			"value": "pipeline1empdb"
+		},
+		"dataFlow_Sinkemployee_sql_properties_typeProperties_userName": {
+			"value": "him"
+		},
+		"dataflow_sourceemp_properties_typeProperties_url": {
+			"value": "https://adfpracticestorage.dfs.core.windows.net/"
+		},
+		"multisheet_linked_properties_typeProperties_url": {
+			"value": "https://adfpracticestorage.dfs.core.windows.net/"
+		},
+		"pipeline1linkedserver_properties_typeProperties_url": {
+			"value": "https://adfpracticestorage.dfs.core.windows.net/"
+		},
+		"scdlinkedserver_properties_typeProperties_url": {
+			"value": "https://adfpracticestorage.dfs.core.windows.net/"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
