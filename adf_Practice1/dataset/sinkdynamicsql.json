@@ -1,0 +1,24 @@
+{
+	"name": "sinkdynamicsql",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "dynamicfilelinksqlSink",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"sinkTable": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": {
+				"value": "@dataset().sinkTable",
+				"type": "Expression"
+			}
+		}
+	}
+}

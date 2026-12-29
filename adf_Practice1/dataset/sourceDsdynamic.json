@@ -1,0 +1,25 @@
+{
+	"name": "sourceDsdynamic",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "linkeddynamicfilesql",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"sourceTable": {
+				"type": "string",
+				"defaultValue": "employees"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": {
+				"value": "@dataset().sourceTable",
+				"type": "Expression"
+			}
+		}
+	}
+}
